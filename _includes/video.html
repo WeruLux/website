@@ -1,5 +1,14 @@
 {% assign vid = site.data.video %}
 {% if vid.file and vid.file != "" %}
+{% comment %} The CMS saves 1:00 without quotes, which YAML reads as a number of
+   seconds. Turn that back into minutes:seconds; any other text is shown as typed. {% endcomment %}
+{% assign vid_length = vid.duration %}
+{% assign vid_secs = vid.duration | plus: 0 %}
+{% if vid_secs == vid.duration %}
+{% assign vid_min = vid_secs | divided_by: 60 | floor %}
+{% assign vid_sec = vid_secs | modulo: 60 | floor %}
+{% capture vid_length %}{{ vid_min }}:{% if vid_sec < 10 %}0{% endif %}{{ vid_sec }}{% endcapture %}
+{% endif %}
 <!-- PROMO VIDEO -->
 <section class="vid" id="video">
   <div class="section-inner">
@@ -34,7 +43,7 @@
         </svg>
         {% endif %}
         <span class="vid-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
-        <span class="vid-label">{{ vid.button_label }}{% if vid.duration and vid.duration != "" %}<span class="vid-time">{{ vid.duration }}</span>{% endif %}</span>
+        <span class="vid-label">{{ vid.button_label }}{% if vid_length and vid_length != "" %}<span class="vid-time">{{ vid_length }}</span>{% endif %}</span>
       </button>
     </div>
   </div>
