@@ -14,7 +14,9 @@ layout: default
       {% endif %}
     </header>
 
-    <div class="blog-post-content reveal reveal-delay-1">
+    {% comment %} No scroll reveal here: it waits for 12% of the element to be on
+    screen, and a long page (the privacy policy) never reaches that on a phone. {% endcomment %}
+    <div class="blog-post-content">
       {{ content }}
     </div>
   </div>

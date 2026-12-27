@@ -19,13 +19,14 @@ items:
   - question: Do I need a wearable or EEG headband to use it?
     answer: >-
       No. The core experience works from your questionnaire answers and trip
-      details alone. EEG integration is planned as an optional layer for
-      travelers who want sensor-level precision, and it will always be opt-in.
+      details alone. If you want to, you can also connect a watch, a ring, a
+      strap or a Muse S headband. It is always your choice.
   - question: What happens to my health data?
     answer: >-
-      Data minimization is the design principle: your questionnaire answers and
-      itineraries stay on your device, and only derived scores reach our servers
-      to generate your plan. We do not sell data and use no third-party
+      Your trips and questionnaire answers are stored on our servers, so your
+      plan and your history stay with your account. Readings from a watch, ring
+      or strap are not stored on our servers, and headband data is stored there
+      only if you turn that on. We do not sell data and use no third-party
       advertising or tracking. See our privacy policy for the full detail.
   - question: Who is WeruLux built for?
     answer: >-

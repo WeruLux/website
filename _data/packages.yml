@@ -26,7 +26,7 @@ items:
     who: Built for frequent travelers who already track their sleep and biometrics
     features:
       - Everything in Essentials
-      - Syncs your sleep, heart-rate variability, and daily activity directly from your wearable
+      - Reads your sleep, and heart-rate variability when your device provides it, from your wearable
       - Built for actual sleep, not optimistic schedules
       - Nothing new to buy, nothing extra to carry
     price: ''

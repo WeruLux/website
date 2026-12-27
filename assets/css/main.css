@@ -3283,6 +3283,25 @@ img {
 }
 .blog-post-content img { max-width: 100%; border-radius: 8px; }
 
+/* Tables (privacy policy) */
+.blog-post-content table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0 0 1.8rem;
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+.blog-post-content th,
+.blog-post-content td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.85rem 1rem 0.85rem 0;
+  border-bottom: 1px solid rgba(128,128,128,0.28);
+}
+.blog-post-content th,
+.blog-post-content td:first-child { font-weight: 500; color: var(--white); }
+.blog-post-content td:first-child { width: 26%; }
+
 .blog-post-footer {
   margin-top: 3.5rem;
 }
@@ -3299,6 +3318,19 @@ img {
   .blog-index-inner,
   .blog-post-inner { padding: 5.5rem 1.25rem 3.5rem; }
   .blog-card-title { font-size: 1.4rem; }
+
+  /* One row per block: three columns do not fit a phone */
+  .blog-post-content table,
+  .blog-post-content tbody,
+  .blog-post-content tr,
+  .blog-post-content td { display: block; width: auto; }
+  .blog-post-content td:first-child { width: auto; }
+  .blog-post-content thead { display: none; }
+  .blog-post-content tr {
+    padding: 0.9rem 0;
+    border-bottom: 1px solid rgba(128,128,128,0.28);
+  }
+  .blog-post-content td { padding: 0.15rem 0; border-bottom: 0; }
 }
 
 /* Footer legal links */
