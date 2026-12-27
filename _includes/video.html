@@ -1,0 +1,42 @@
+{% assign vid = site.data.video %}
+{% if vid.file and vid.file != "" %}
+<!-- PROMO VIDEO -->
+<section class="vid" id="video">
+  <div class="section-inner">
+    <div class="vid-header reveal">
+      <div class="section-eyebrow" style="justify-content:center;">
+        <div class="eyebrow-line"></div>
+        <span class="eyebrow-text">{{ vid.eyebrow }}</span>
+        <div class="eyebrow-line"></div>
+      </div>
+      <h2 class="section-title">{{ vid.title }}</h2>
+      {% if vid.intro and vid.intro != "" %}<p class="vid-intro">{{ vid.intro }}</p>{% endif %}
+    </div>
+
+    <div class="vid-frame reveal reveal-delay-1" id="vidFrame">
+      {% comment %} preload="none": nothing is downloaded until someone presses
+         play. The cover needs scripts, so without them the plain player with
+         its own controls is what shows. {% endcomment %}
+      <video class="vid-player" id="vidPlayer" src="{{ vid.file | relative_url }}"{% if vid.poster and vid.poster != "" %} poster="{{ vid.poster | relative_url }}"{% endif %} aria-label="{{ vid.title | strip_html }}" controls playsinline preload="none"></video>
+
+      <button type="button" class="vid-cover" id="vidCover">
+        {% if vid.poster and vid.poster != "" %}
+        <img class="vid-poster" src="{{ vid.poster | relative_url }}" alt="" loading="lazy">
+        {% else %}
+        <svg class="vid-art" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <path class="v-route" d="M220 690Q800 146 1380 690"/>
+          <circle class="v-from" cx="220" cy="690" r="11"/>
+          <circle class="v-stop" cx="452" cy="516" r="10"/>
+          <circle class="v-stop" cx="1148" cy="516" r="10"/>
+          <circle class="v-to" cx="1380" cy="690" r="11"/>
+          <text x="220" y="775">LON</text>
+          <text x="1380" y="775">TYO</text>
+        </svg>
+        {% endif %}
+        <span class="vid-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+        <span class="vid-label">{{ vid.button_label }}{% if vid.duration and vid.duration != "" %}<span class="vid-time">{{ vid.duration }}</span>{% endif %}</span>
+      </button>
+    </div>
+  </div>
+</section>
+{% endif %}

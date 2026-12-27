@@ -13,7 +13,29 @@
     if (!gallery) return;
     const phones = Array.from(gallery.querySelectorAll('.phone-phone'));
     const dots = Array.from(gallery.querySelectorAll('.phone-dot'));
+    const clips = phones.map(phone => phone.querySelector('video'));
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)');
     let active = 1;
+    let inView = false;
+    let stopped = false;
+
+    // Only the front phone plays, and only while it can be seen. A refused
+    // autoplay (iPhone low power mode) leaves the screenshot showing.
+    function syncClips() {
+      clips.forEach((clip, i) => {
+        if (!clip) return;
+        if (i === active && inView && !stopped && !still.matches) clip.play().catch(() => {});
+        else clip.pause();
+      });
+    }
+
+    // Choosing a side phone brings it forward; choosing the front one stops or
+    // restarts its clip.
+    function choose(i) {
+      if (i !== active) { active = i; stopped = false; render(); }
+      else { stopped = !stopped; }
+      syncClips();
+    }
 
     function render() {
       phones.forEach((phone, i) => {
@@ -33,13 +55,11 @@
     }
 
     phones.forEach((phone, i) => {
-      phone.addEventListener('click', () => {
-        if (i !== active) { active = i; render(); }
-      });
+      phone.addEventListener('click', () => choose(i));
       phone.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
-          if (i !== active) { active = i; render(); }
+          choose(i);
         }
       });
     });
@@ -47,9 +67,17 @@
     dots.forEach((dot, i) => {
       dot.addEventListener('click', (e) => {
         e.stopPropagation();
-        if (i !== active) { active = i; render(); }
+        if (i !== active) choose(i);
       });
     });
+
+    if (clips.some(Boolean)) {
+      still.addEventListener('change', syncClips);
+      new IntersectionObserver(entries => {
+        inView = entries[entries.length - 1].isIntersecting;
+        syncClips();
+      }, { threshold: 0.25 }).observe(gallery);
+    }
   })();
 
   // ── THEME TOGGLE ──
@@ -699,4 +727,28 @@
   }
   document.addEventListener('contextmenu', onImg);
   document.addEventListener('dragstart', onImg);
+})();
+
+// ── PROMO VIDEO ──
+// The cover stays up until the first frame is ready, so there is no blank flash.
+(function () {
+  const player = document.getElementById('vidPlayer');
+  const cover = document.getElementById('vidCover');
+  if (!player || !cover) return;
+  player.controls = false; // keeps the player out of the tab order while covered
+
+  function uncover() {
+    if (player.controls) return;
+    player.controls = true;
+    if (document.activeElement === cover) player.focus({ preventScroll: true });
+    cover.classList.remove('vid-loading');
+    cover.classList.add('vid-cover-gone');
+  }
+
+  player.addEventListener('playing', uncover, { once: true });
+  cover.addEventListener('click', () => {
+    cover.classList.add('vid-loading');
+    // a missing file or a refused play still has to leave usable controls
+    player.play().catch(uncover);
+  });
 })();

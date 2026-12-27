@@ -63,7 +63,10 @@
             {% if phone.image and phone.image != "" %}
             <img class="phone-screen-image" src="{{ phone.image | relative_url }}" alt="{{ phone.alt }}" decoding="async" onerror="this.remove()">
             {% endif %}
-            <div class="phone-notch"></div>
+            {% if phone.video and phone.video != "" %}
+            <video class="phone-screen-image" src="{{ phone.video | relative_url }}"{% if phone.image and phone.image != "" %} poster="{{ phone.image | relative_url }}"{% endif %} muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
+            {% endif %}
+            {% assign phone_screen = phone.image | append: phone.video %}{% if phone_screen == "" %}<div class="phone-notch"></div>{% endif %}
           </div>
         </div>
         {% endfor %}

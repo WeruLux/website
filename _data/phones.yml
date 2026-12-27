@@ -1,10 +1,16 @@
-# Hero phone screenshots. Leave `image` empty until the real file is uploaded —
-# an empty value renders the frame with no <img> at all. A path that does not
-# exist would 404 on every visit, inside the first viewport.
+# Hero phone screens, in order: left, center, right. Real screens captured from
+# the app with a sample London to Tokyo trip.
+# `video` is optional: a short silent loop that plays while its phone is in
+# front, with `image` shown until it starts. Leave `image` empty and the frame
+# renders with no picture at all. A path that does not exist would 404 on every
+# visit, inside the first viewport.
 phones:
-  - image: ""
-    alt: WeruLux app preview 1
-  - image: ""
-    alt: WeruLux app preview 2
-  - image: ""
-    alt: WeruLux app preview 3
+  - image: /img/app/pre-flight-plan.webp
+    video: ''
+    alt: WeruLux pre-flight plan for a London to Tokyo trip
+  - image: /img/app/plan-a-trip.webp
+    video: /img/app/plan-a-trip.mp4
+    alt: WeruLux trip planning with Sora, then the plan for a day in Tokyo
+  - image: /img/app/in-flight.webp
+    video: ''
+    alt: WeruLux in-flight guidance during the cruise
