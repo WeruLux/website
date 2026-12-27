@@ -100,10 +100,6 @@ We keep your data while your account exists, and delete it when you delete your 
 
 All traffic between the app and our servers is encrypted (HTTPS). Passwords are stored only as one-way hashes. Your Oura and WHOOP sign-ins are encrypted at rest with separate keys. No system is perfectly secure; if a breach affects you, we will tell you and the authorities as the law requires.
 
-## 9. Age
-
-You need to be 16 or older to use WeruLux.
-
-## 10. Changes
+## 9. Changes
 
 When the app starts collecting something new, or sends data somewhere new, we update this page first and change the date at the top. For significant changes we will also tell you in the app.
