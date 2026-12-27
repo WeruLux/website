@@ -1,0 +1,9 @@
+# Promo video. The section hides itself when `file` is empty.
+# `poster` is optional: leave it empty to show the built-in cover art.
+eyebrow: Watch
+title: WeruLux in <em>60 Seconds</em>
+intro: Follow one trip from London to Tokyo, and see what changes before, during, and after the flight.
+file: /img/video/werulux-promo.mp4
+poster: ''
+button_label: Watch the video
+duration: '1:00'

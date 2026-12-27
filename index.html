@@ -4,10 +4,11 @@ layout: default
 {% assign sec = site.data.sections %}
 {% include hero.html %}
 {% include logos.html %}
+{% if sec.video %}{% include video.html %}{% endif %}
 {% if sec.problem %}{% include problem.html %}{% endif %}
 {% if sec.solution %}{% include solution.html %}{% endif %}
 {% if sec.calculator %}{% include jetlag.html %}{% endif %}
 {% if sec.value %}{% include value.html %}{% endif %}
-{% include testimonials.html %}
+{% if sec.testimonials %}{% include testimonials.html %}{% endif %}
 {% include waitlist.html %}
 {% if sec.contact %}{% include contact.html %}{% endif %}

@@ -1,9 +1,11 @@
+video: true
 problem: true
 solution: true
 technology: true
 devices: true
 calculator: true
 value: true
+testimonials: false
 faq: true
 team: true
 contact: true

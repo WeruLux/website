@@ -18,12 +18,14 @@ collections:
         label: Section Visibility
         file: _data/sections.yml
         fields:
+          - { name: video, label: "Show: Promo Video", widget: boolean }
           - { name: problem, label: "Show: The Problem", widget: boolean }
           - { name: solution, label: "Show: Our Solution", widget: boolean }
           - { name: technology, label: "Show: Technology", widget: boolean }
           - { name: devices, label: "Show: Hardware / Devices", widget: boolean }
           - { name: calculator, label: "Show: Jet-Lag Calculator (Try It)", widget: boolean }
           - { name: value, label: "Show: Value Creation", widget: boolean }
+          - { name: testimonials, label: "Show: Testimonials", widget: boolean }
           - { name: faq, label: "Show: FAQ", widget: boolean }
           - { name: team, label: "Show: Team & Advisors", widget: boolean }
           - { name: contact, label: "Show: Contact", widget: boolean }
@@ -124,8 +126,9 @@ collections:
           - { name: eyebrow, label: Eyebrow, widget: string, required: false }
           - { name: title, label: Section title (HTML em allowed), widget: string }
           - name: items
-            label: "Quotes (carousel shows when at least one exists)"
+            label: "Quotes (needs at least one, and Show: Testimonials on)"
             widget: list
+            required: false
             fields:
               - { name: quote, label: Quote, widget: text }
               - { name: name, label: Name, widget: string }
@@ -141,7 +144,8 @@ collections:
             label: Screenshots (left, center, right)
             widget: list
             fields:
-              - { name: image, label: Screenshot, widget: image }
+              - { name: image, label: "Screenshot (also shown until the video starts)", widget: image }
+              - { name: video, label: "Screen video (optional — short silent MP4, loops while this phone is in front)", widget: file, required: false }
               - { name: alt, label: Alt text, widget: string }
       - name: tech_features
         label: Technology Features
@@ -193,6 +197,17 @@ collections:
           - { name: primary_href, label: Primary button link, widget: string }
           - { name: secondary_label, label: Secondary link label, widget: string }
           - { name: secondary_href, label: Secondary link href, widget: string }
+      - name: video
+        label: "Section: Promo Video"
+        file: _data/video.yml
+        fields:
+          - { name: eyebrow, label: Eyebrow, widget: string }
+          - { name: title, label: Title (HTML allowed), widget: string }
+          - { name: intro, label: Intro, widget: text, required: false }
+          - { name: file, label: "Video file (MP4, ideally under 25 MB — empty hides the section)", widget: file, required: false }
+          - { name: poster, label: "Cover image, 16:9 (built-in artwork is shown if empty)", widget: image, required: false }
+          - { name: button_label, label: Button label, widget: string }
+          - { name: duration, label: "Length shown next to the button (e.g. 1:00)", widget: string, required: false }
       - name: problem
         label: "Section: The Problem"
         file: _data/problem.yml
