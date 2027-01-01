@@ -17,17 +17,17 @@
 
     <div class="pkg-grid reveal reveal-delay-1">
       {% for item in pk.items %}
-      <article class="pkg-card{% if item.featured %} pkg-featured{% endif %}">
+      <article class="pkg-card{% if item.featured %} pkg-featured{% endif %}{% if item.badge and item.badge != "" %} pkg-tabbed{% endif %}">
 
-        {% comment %} The badge is a child of the card, not the photo — the
-           photo box clips to its rounded corners and would cut the pill's
-           upper half. {% endcomment %}
+        {% comment %} The badge is a tab on the card's top edge, outside the
+           photo, so it never covers a face. {% endcomment %}
         {% if item.badge and item.badge != "" %}
         <span class="pkg-badge">{{ item.badge }}</span>
         {% endif %}
         {% if item.image and item.image != "" %}
         <div class="pkg-head">
           <img src="{{ item.image | relative_url }}" alt="" loading="lazy" decoding="async">
+          {% include pkg-signal.html icon=item.icon %}
         </div>
         {% endif %}
 
@@ -62,8 +62,12 @@
           {% if item.features and item.features.size > 0 %}
           <ul class="pkg-features">
             {% for f in item.features %}
-            <li class="pkg-feature">
-              <svg class="pkg-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>
+            {% comment %} "Everything in …" carries the package below it, so it
+               gets a plus and its own line instead of a check. {% endcomment %}
+            {% assign pkg_builds_on = false %}
+            {% if forloop.first and f contains 'Everything in' %}{% assign pkg_builds_on = true %}{% endif %}
+            <li class="pkg-feature{% if pkg_builds_on %} pkg-feature-base{% endif %}">
+              <svg class="pkg-check" viewBox="0 0 24 24" aria-hidden="true"><path d="{% if pkg_builds_on %}M12 5v14M5 12h14{% else %}M4 12.5l5 5L20 6.5{% endif %}"/></svg>
               <span>{{ f }}</span>
             </li>
             {% endfor %}
