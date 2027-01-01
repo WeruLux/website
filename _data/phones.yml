@@ -10,7 +10,7 @@ phones:
     alt: WeruLux pre-flight plan for a London to Tokyo trip
   - image: /img/app/plan-a-trip.webp
     video: /img/app/plan-a-trip.mp4
-    alt: WeruLux trip planning with Sora, then the plan for a day in Tokyo
-  - image: /img/app/in-flight.webp
+    alt: WeruLux trip planning with Sora, guidance in flight, then the plan for a day in Tokyo
+  - image: /img/app/devices.webp
     video: ''
-    alt: WeruLux in-flight guidance during the cruise
+    alt: WeruLux devices you can connect, including Muse, Apple Watch, Garmin, Whoop and Oura

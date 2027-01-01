@@ -2,8 +2,9 @@
 features:
   - title: EEG-Driven Sleep Stage Detection
     text: >-
-      Wearable EEG sensors classify sleep stages in real-time enabling
-      interventions precisely timed to circadian windows, not guesswork.
+      With a Muse S headband, the app estimates your sleep stages and alertness
+      live, on your phone. These readings are experimental: they can suggest a
+      nap, a coffee or winding down, and never change your light or sleep times.
   - title: Probabilistic Jet Lag Modeling
     dot: gold
     text: >-
@@ -17,9 +18,9 @@ features:
   - title: Continuous Calibration
     dot: gold
     text: >-
-      Recovery is passively monitored through phone metadata inactivity patterns,
-      charging cycles, and accelerometer data, requiring no effort from the
-      traveler while enabling continuous, seamless calibration.
+      After you land, a quick daily check-in shows how you are adapting. Connect
+      a wearable and your measured nights count too, so your recovery plan
+      follows you rather than an average traveler.
   - title: Performance Impact
     text: >-
       Designed to be meaningfully better at protecting traveler well-being than
